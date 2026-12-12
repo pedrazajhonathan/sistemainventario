@@ -74,7 +74,15 @@ export const Context = ({children}) => {
     const [cantidaderror, setcantidaderror] = useState("")
 
     const [total, settotal] = useState(() => {
-        
+        try {
+            const data = localStorage.getItem("total")
+            if(!data) return 0
+            let parsed = JSON.parse(data)
+            return parsed
+        } catch (error) {
+            console.log(error)
+            return 0
+        }
     })
 
 
