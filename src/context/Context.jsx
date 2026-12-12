@@ -45,7 +45,7 @@ export const Context = ({children}) => {
                 })
             }
             case "borrar":{
-                return []
+                return state.filter(pro => pro.id !== action.id)
             }
             default:{
                 return state
@@ -73,7 +73,27 @@ export const Context = ({children}) => {
     const [piezaerror, setpiezaerror] = useState("")
     const [cantidaderror, setcantidaderror] = useState("")
 
-    const [total, settotal] = useState(0)
+    const [total, settotal] = useState(() => {
+        try {
+            const data = localStorage.getItem("total")
+            if(!data) return 0
+            let parsed = JSON.parse(data)
+            return parsed
+        } catch (error) {
+            console.log(error)
+            return 0
+        }
+    })
+
+
+    useEffect(() => {
+        try {
+            return localStorage.setItem("total", JSON.stringify(total))
+        } catch (error) {
+            console.log(error)
+        }
+    }, [total])
+    
 
     //funcion para capturar el valor 
 
@@ -159,10 +179,12 @@ export const Context = ({children}) => {
 
     // funcion eliminar
 
-    const eliminar = () => {
+    const eliminar = (pro) => {
         dispatch({
-            type: "borrar"
+            type: "borrar",
+            id : pro.id
         })
+        settotal(total - pro.cantidad)
     }
 
   return (

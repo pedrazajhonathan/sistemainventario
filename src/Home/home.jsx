@@ -45,7 +45,7 @@ export const Home = () => {
                                 <td>{pro.pieza}</td>
                                 <td>{`${pro.cantidad} unidades`}</td>
                                 <td><button className="botom_menos" onClick={() => restar(pro.id)}>-</button> <p className="cantidad_stock">{pro.cantidad}</p> <button className="botom_mas" onClick={() => sumar(pro.id)}>+</button></td>
-                                <td><button onClick={() => eliminar()}>x</button></td>
+                                <td><button onClick={() => eliminar(pro)}>x</button></td>
                             </tr>
                         )
                     })}
