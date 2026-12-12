@@ -74,15 +74,7 @@ export const Context = ({children}) => {
     const [cantidaderror, setcantidaderror] = useState("")
 
     const [total, settotal] = useState(() => {
-        try {
-            const data = localStorage.getItem("total")
-            if(!data) return 0
-            let parsed = JSON.parse(data)
-            return parsed
-        } catch (error) {
-            console.log(error)
-            return 0
-        }
+    
     })
 
 
@@ -164,15 +156,19 @@ export const Context = ({children}) => {
     }
 
     const restar = (id) => {
+        if(id.cantidad <= 0){
+            return
+        }
+        
         dispatch({
             type: "restar",
-            id,
+            id:id.id,
             valor : 1
         })
+        
         if(total <= 0){
             return
         }
-
         settotal(total - 1)
     }
 
