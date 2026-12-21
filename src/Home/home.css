@@ -22,48 +22,7 @@ body {
 }
 
 /* --- CABECERA (.hijo_menu) --- */
-.hijo_menu {
-  background-color: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-  padding: 1.5rem 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-}
 
-.hijo_menu h1:first-of-type {
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-transform: capitalize;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
-}
-
-.hijo_menu p {
-  font-size: 0.85rem;
-  color: #818cf8;
-  background-color: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-weight: 500;
-}
-
-/* Tarjeta/Badge de Total de Piezas */
-.hijo_menu h1:last-of-type {
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-transform: capitalize;
-  color: #34d399;
-  background-color: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  padding: 0.6rem 1.1rem;
-  border-radius: 10px;
-}
 
 /* --- FORMULARIO DE ENTRADA (.hijo_entrada) --- */
 .hijo_entrada {

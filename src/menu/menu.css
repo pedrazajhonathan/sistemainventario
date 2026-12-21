@@ -1,0 +1,129 @@
+/* Contenedor principal en posición absoluta arriba */
+.padre_menu {
+  position: relative;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 3rem);
+  max-width: 1050px;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+}
+.link{
+  text-decoration: none;
+}
+
+/* Columna izquierda que agrupa marca y enlaces */
+.contenedor_menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Fila superior: Título y badge de desarrollador */
+.hijo_menu:first-of-type {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hijo_menu:first-of-type h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.hijo_menu:first-of-type p {
+  font-size: 0.82rem;
+  color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Fila inferior: Pestañas de navegación */
+.hijo_menu:last-of-type {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hijo_menu:last-of-type h1 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: capitalize;
+  cursor: pointer;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.hijo_menu:last-of-type h1:hover {
+  color: #e2e8f0;
+}
+
+/* Estilo activo para la pestaña seleccionada */
+
+
+
+/* Badge verde a la derecha (p hijo directo de .padre_menu) */
+.padre_menu > p {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #34d399;
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hijo_two{
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: center;
+  gap: 10px;
+}
+.hijo_two p{
+  border: 1px solid rgb(10, 155, 58);
+  padding: 10px 10px;
+  border-radius: 10px;
+  background-color: rgb(2, 80, 50);
+  color: rgb(13, 224, 126);
+  font-weight: 800;
+}
+
+/* --- Responsive para móviles y tablets --- */
+@media (max-width: 768px) {
+  .padre_menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .padre_menu > p {
+    width: 100%;
+    text-align: center;
+  }
+}

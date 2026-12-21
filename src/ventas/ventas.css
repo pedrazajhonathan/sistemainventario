@@ -1,0 +1,324 @@
+/* Reset básico (corregido de '-' a '*') */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #090d16;
+  color: #f8fafc;
+}
+
+/* Contenedor Principal */
+.padre_venta {
+  max-width: 1050px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* --- CONTENEDOR DE FORMULARIO Y RESUMEN (.container_ventas) --- */
+.container_ventas {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Grid de los 3 inputs */
+.hijo_ventas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.entrada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.entrada input {
+  width: 100%;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.entrada input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Etiquetas flotantes */
+.entrada label {
+  position: absolute;
+  left: 1rem;
+  top: 0.85rem;
+  color: #64748b;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background-color: transparent;
+  padding: 0 0.25rem;
+}
+
+.entrada input:focus ~ label,
+.entrada input:not(:placeholder-shown) ~ label {
+  top: -0.55rem;
+  left: 0.75rem;
+  font-size: 0.75rem;
+  color: #818cf8;
+  background-color: #0f172a;
+  border-radius: 4px;
+}
+
+/* Texto debajo de cada input (mensajes de ayuda/error) */
+.entrada p {
+  font-size: 0.8rem;
+  color: #f87171;
+  padding-left: 0.25rem;
+}
+
+.entrada p::first-letter {
+  text-transform: uppercase;
+}
+
+/* --- RESUMEN DE VENTAS (.ventas_registro) --- */
+.ventas_registro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: #162033;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.ventas_registro p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ventas_registro p::first-letter {
+  text-transform: uppercase;
+}
+
+/* --- BOTÓN REGISTRAR VENTA --- */
+.container_ventas button[type='button'] {
+  align-self: flex-end;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #6366f1;
+  border-radius: 10px;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.container_ventas button[type='button']:hover {
+  background-color: #4338ca;
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.5);
+}
+
+.container_ventas button[type='button']:active {
+  transform: scale(0.97);
+}
+
+/* --- TABLA DE VENTAS (.venta_table) --- */
+.venta_table {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  overflow: auto; /* Scroll horizontal en móvil y vertical cuando pasa de 600px */
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  max-height: 600px;
+}
+
+.venta_table::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.venta_table::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.venta_table::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.venta_table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 720px; /* Evita que las columnas se aplasten en móvil y activa scroll limpio */
+}
+
+.venta_table thead {
+  background-color: #162033;
+  border-bottom: 1px solid #1e293b;
+  position: sticky; /* Mantiene la cabecera fija al hacer scroll vertical */
+  top: 0;
+  z-index: 1;
+}
+
+.venta_table th {
+  padding: 1rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.venta_table th:last-child,
+.venta_table td:last-child {
+  text-align: center;
+}
+
+.venta_table tbody tr {
+  border-bottom: 1px solid #1e293b;
+  transition: background-color 0.15s ease;
+}
+
+.venta_table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.venta_table tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.55);
+}
+
+.venta_table td {
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Fecha y hora */
+.venta_table td:nth-child(1) {
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ID de venta */
+.venta_table td:nth-child(2) {
+  font-weight: 600;
+  color: #818cf8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nombre del producto */
+.venta_table td:nth-child(3) {
+  font-weight: 500;
+  text-transform: capitalize;
+  color: #f8fafc;
+}
+
+/* Cantidades y precios alineados con números tabulares */
+.venta_table td:nth-child(4),
+.venta_table td:nth-child(5),
+.venta_table td:nth-child(6) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precio total destacado */
+.venta_table td:nth-child(6) {
+  font-weight: 600;
+  color: #34d399;
+}
+
+/* Botón Eliminar (X) */
+.venta_table td:last-child button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.venta_table td:last-child button:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* --- RESPONSIVE TABLET --- */
+@media (max-width: 820px) {
+  .hijo_ventas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hijo_ventas .entrada:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .container_ventas button[type='button'] {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+/* --- RESPONSIVE MÓVIL --- */
+@media (max-width: 640px) {
+  .padre_venta {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
+  .container_ventas {
+    padding: 1.25rem;
+  }
+
+  .hijo_ventas {
+    grid-template-columns: 1fr;
+  }
+
+  .ventas_registro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .venta_table th,
+  .venta_table td {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.86rem;
+  }
+}

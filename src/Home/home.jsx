@@ -8,11 +8,6 @@ export const Home = () => {
 
   return (
     <div className="padre">
-        <div className="hijo_menu">
-            <h1>control de inventario</h1>
-            <p>desarrollado por @jhona</p>
-            <h1>{`cantidad de piezas total: ${total}`}</h1>
-        </div>
         <div className="hijo_entrada">
             <h1>registrar nueva pieza o producto</h1>
             <div className="container">
