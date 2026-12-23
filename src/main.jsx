@@ -11,7 +11,7 @@ const router = createBrowserRouter([
     element:<Casa></Casa>
   },
   {
-    path:"venta",
+    path:"/venta",
     element: <Ventas></Ventas>
   }
 ])
