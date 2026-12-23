@@ -9,7 +9,7 @@ export const Home = () => {
   return (
     <div className="padre">
         <div className="hijo_entrada">
-            <h1>registrar nueva pieza o producto</h1>
+            <h1 translate='no' className='notranslate'>registrar nueva pieza o producto</h1>
             <div className="container">
                 <div className="entrada">
                     <input type="text" placeholder="nombre de la pieza" value={pieza} onChange={pieza_info}/>
