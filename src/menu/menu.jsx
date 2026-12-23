@@ -19,7 +19,7 @@ export const Menu = () => {
                 <Link className='link' to={'/'}>
                     <h1>inventario</h1>
                 </Link>
-                <Link className='link' to={'/venta'}>
+                <Link className='link' to={'venta'}>
                     <h1>ventas realizadas</h1>
                 </Link>
             </div>
